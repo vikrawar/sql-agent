@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SQL Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-a" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-b" aria-hidden="true"></div>
+
+    <main class="page">
+      <header class="header">
+        <p class="eyebrow">Data Access Authorization</p>
+        <h1>SQL Agent</h1>
+        <p class="lede">
+          Ask a question in plain language; the backend generates SQLite, runs it,
+          and repairs errors automatically (up to three retries).
+        </p>
+        <p class="sublede">
+          Surface users. Deep systems. One query opens the vault.
+        </p>
+      </header>
+
+      <section class="panel panel-ticket">
+        <div class="ticket-rail" aria-hidden="true"></div>
+        <form id="query-form" class="form" autocomplete="off">
+          <label class="label" for="question">Question</label>
+          <textarea
+            id="question"
+            name="question"
+            class="textarea"
+            rows="3"
+            required
+            placeholder="e.g. List customers in the UK with their total order amounts"
+            aria-describedby="status"
+          ></textarea>
+          <div class="actions">
+            <button type="submit" id="submit" class="button">Run</button>
+            <span id="status" class="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <section id="error-panel" class="banner banner-error hidden" role="alert"></section>
+      <section id="info-panel" class="banner banner-info hidden" role="status"></section>
+
+      <section id="sql-panel" class="panel sql-panel hidden">
+        <h2 class="h2">Executed SQL</h2>
+        <pre id="sql-text" class="sql"></pre>
+        <p id="attempts" class="meta"></p>
+      </section>
+
+      <section id="results-panel" class="panel hidden">
+        <h2 class="h2">Results</h2>
+        <div class="table-wrap">
+          <table id="results-table" class="table">
+            <thead id="results-head"></thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

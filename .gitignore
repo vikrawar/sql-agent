@@ -1,0 +1,10 @@
+.env
+.python-version
+__pycache__/
+*.py[cod]
+*.sqlite3
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+.cursor
